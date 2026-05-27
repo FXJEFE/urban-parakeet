@@ -1,0 +1,188 @@
+# Web server
+fastapi==0.110.0
+uvicorn==0.29.0
+uvloop==0.19.0  # High-performance event loop (Unix only)
+
+# Data processing
+pandas==2.2.2
+numpy==1.26.4
+scipy==1.13.0
+
+# Machine Learning
+scikit-learn==1.4.2
+xgboost==2.1.0
+lightgbm==4.5.0
+tensorflow==2.15.0  # For LSTM models
+onnxruntime==1.17.0  # For ONNX models
+joblib==1.4.2
+
+# Technical indicators
+pandas-ta==0.3.14b0
+ta-lib==0.4.28
+
+# API and async support
+requests==2.32.3
+aiohttp==3.9.5
+websocket-client==1.8.0
+
+# Database and caching
+sqlalchemy==2.0.30
+redis==5.0.4
+
+# Monitoring and logging
+psutil==6.0.0
+python-dotenv==1.0.1
+colorlog==6.8.2
+prometheus-client==0.20.0
+
+# Development and testing
+pytest==8.2.0
+pytest-asyncio==0.23.6
+python-debugpy==1.8.1
+
+# Crypto-specific
+ccxt==4.3.0
+web3==6.15.0
+
+# Performance
+numba==0.60.0
+cython==3.0.10
+
+# Serialization and compression
+msgpack==1.0.8
+zstandard==0.22.0
+
+# Configuration
+pyyaml==6.0.1
+
+# Visualization (optional)
+matplotlib==3.9.0[sudo] password for r_efe:
+r_efe@Admin:~$ sudo apt-get update
+sudo apt-get install -y ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
+$(. /etc/os-release && echo "$UBUNTU_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:5 http://security.ubuntu.com/ubuntu noble-security InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+ca-certificates is already the newest version (20240203).
+curl is already the newest version (8.5.0-2ubuntu10.6).
+gnupg is already the newest version (2.4.4-2ubuntu17.3).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+File '/etc/apt/keyrings/docker.gpg' exists. Overwrite? (y/N) y
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+docker-ce is already the newest version (5:28.3.3-1~ubuntu.24.04~noble).
+docker-ce-cli is already the newest version (5:28.3.3-1~ubuntu.24.04~noble).
+containerd.io is already the newest version (1.7.27-1).
+docker-buildx-plugin is already the newest version (0.26.1-1~ubuntu.24.04~noble).
+docker-compose-plugin is already the newest version (2.39.1-1~ubuntu.24.04~noble).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+r_efe@Admin:~$ sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+docker-ce is already the newest version (5:28.3.3-1~ubuntu.24.04~noble).
+docker-ce-cli is already the newest version (5:28.3.3-1~ubuntu.24.04~noble).
+containerd.io is already the newest version (1.7.27-1).
+docker-buildx-plugin is already the newest version (0.26.1-1~ubuntu.24.04~noble).
+docker-compose-plugin is already the newest version (2.39.1-1~ubuntu.24.04~noble).
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+r_efe@Admin:~$ sudo systemctl enable --now docker
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+r_efe@Admin:~$ sudo usermod -aG docker $USER
+newgrp docker
+r_efe@Admin:~$ docker run --rm hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+17eec7bbc9d7: Pull complete
+Digest: sha256:a0dfb02aac212703bfcb339d77d47ec32c8706ff250850ecc0e19c8737b18567
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+r_efe@Admin:~$ mkdir ~/welcome-world && cd ~/welcome-world
+r_efe@Admin:~/welcome-world$ FROM alpine:3.20
+CMD ["echo", "Welcome World"]
+FROM: command not found
+CMD: command not found
+r_efe@Admin:~/welcome-world$ docker build -t welcome-world .
+[+] Building 1.3s (1/1) FINISHED                                                                                                                                                                  docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                                                        0.5s
+ => => transferring dockerfile: 2B                                                                                                                                                                          0.0s
+ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory
+r_efe@Admin:~/welcome-world$ docker buildx create --use
+docker buildx build --platform linux/amd64,linux/arm64 -t yourname/welcome-world --push .
+intelligent_beaver
+[+] Building 49.0s (2/2) FINISHED                                                                                                                                            docker-container:intelligent_beaver
+ => [internal] booting buildkit                                                                                                                                                                            47.0s
+ => => pulling image moby/buildkit:buildx-stable-1                                                                                                                                                         14.1s
+ => => creating container buildx_buildkit_intelligent_beaver0                                                                                                                                              32.8s
+ => [internal] load build definition from Dockerfile                                                                                                                                                        0.7s
+ => => transferring dockerfile: 2B                                                                                                                                                                          0.0s
+ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory
+r_efe@Admin:~/welcome-world$ nano Dockerfile
+r_efe@Admin:~/welcome-world$ docker build -t welcome-world .
+[+] Building 7.1s (5/5) FINISHED                                                                                                                                                                  docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                                                        0.1s
+ => => transferring dockerfile: 85B                                                                                                                                                                         0.0s
+ => [internal] load metadata for docker.io/library/alpine:3.20                                                                                                                                              3.4s
+ => [internal] load .dockerignore                                                                                                                                                                           0.4s
+ => => transferring context: 2B                                                                                                                                                                             0.0s
+ => [1/1] FROM docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d                                                                                        1.4s
+ => => resolve docker.io/library/alpine:3.20@sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d                                                                                        0.4s
+ => => sha256:b3119ef930faabb6b7b976780c0c7a9c1aa24d0c75e9179ac10e6bc9ac080d0d 9.22kB / 9.22kB                                                                                                              0.0s
+ => => sha256:f25ebd2af60b9de8e26e5100fe6f493beb81bff010f27e84f223ad19886a78f0 1.02kB / 1.02kB                                                                                                              0.0s
+ => => sha256:411bc66a7adb849165d4e733707efe59d6b5edf8b4d96506cb6a1e31ba270199 581B / 581B                                                                                                                  0.5s
+ => => sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2 3.62MB / 3.62MB                                                                                                              1.4s
+ => => extracting sha256:01d036902a3ca86e8793073c8094cba44d83a38953a489ac0641f3de017fe2d2                                                                                                                   0.2s
+ => exporting to image                                                                                                                                                                                      0.4s
+ => => exporting layers                                                                                                                                                                                     0.0s
+ => => writing image sha256:8a27903d075f79a3178ed6890a1e6bf45efdd4168960c3b86d8a9254bb5abe3c                                                                                                                0.0s
+ => => naming to docker.io/library/welcome-world                                                                                                                                                            0.1s
+r_efe@Admin:~/welcome-world$de
+plotly==5.22.0
